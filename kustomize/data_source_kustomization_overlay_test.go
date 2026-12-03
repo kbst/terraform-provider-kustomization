@@ -14,7 +14,7 @@ import (
 
 // Basic acceptance test
 func TestDataSourceKustomizationOverlay_basic(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -98,7 +98,7 @@ data "kustomization_overlay" "test" {
 
 // Test common_annotations attr
 func TestDataSourceKustomizationOverlay_commonAnnotations(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -139,6 +139,7 @@ func TestDataSourceKustomizationOverlay_commonLabels(t *testing.T) {
 	// provides a well-documented alternative that everybody can switch to.
 	// Then, after some time, we can delete the test for commonLabels.
 
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -173,6 +174,7 @@ output "check" {
 
 // Test labels attr
 func TestDataSourceKustomizationOverlay_labels(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -216,6 +218,7 @@ output "check" {
 
 // Test components attr
 func TestDataSourceKustomizationOverlay_components(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -247,6 +250,7 @@ output "check" {
 
 // Test config_map_generator attr
 func TestDataSourceKustomizationOverlay_configMapGenerator(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -306,6 +310,7 @@ output "check_cm2" {
 
 // Test namespace attr
 func TestDataSourceKustomizationOverlay_namespace(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -340,6 +345,7 @@ output "check" {
 
 // Test name_prefix and name_suffix attr
 func TestDataSourceKustomizationOverlay_name_prefix_suffix(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -375,7 +381,7 @@ output "check" {
 
 // Test resources attr
 func TestDataSourceKustomizationOverlay_resources(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -407,7 +413,7 @@ output "check" {
 
 // Test transformers attr
 func TestDataSourceKustomizationOverlay_transformers(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -440,6 +446,7 @@ output "check" {
 
 // Test crds attr
 func TestDataSourceKustomizationOverlay_crds(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -450,7 +457,7 @@ func TestDataSourceKustomizationOverlay_crds(t *testing.T) {
 				// we only need to validate we pass the value to Kustomize
 				// this test verifies that the path by providing an invalid OpenAPI spec
 				// the Kustomize error proves the path was passed correctly
-				ExpectError: regexp.MustCompile("json: cannot unmarshal string into Go value of type accumulator.OpenAPIDefinition"),
+				ExpectError: regexp.MustCompile("unable to parse open API definition"),
 			},
 		},
 	})
@@ -468,6 +475,7 @@ data "kustomization_overlay" "test" {
 
 // Test generators attr
 func TestDataSourceKustomizationOverlay_generators(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -497,6 +505,7 @@ output "check" {
 
 // Test generator_options attr
 func TestDataSourceKustomizationOverlay_generator_options(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -552,6 +561,7 @@ output "check_secret" {
 // Test images attr
 func TestDataSourceKustomizationOverlay_images(t *testing.T) {
 
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -587,7 +597,7 @@ output "check" {
 
 // Test patches attr
 func TestDataSourceKustomizationOverlay_patches(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -646,7 +656,7 @@ output "check_ingress" {
 
 // Test replacements attr
 func TestDataSourceKustomizationOverlay_replacements(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -710,7 +720,7 @@ output "check_target3" {
 }
 
 func TestDataSourceKustomizationOverlay_replacements_from_file(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -754,7 +764,7 @@ output "check_target3" {
 }
 
 func TestDataSourceKustomizationOverlay_replacements_configmap(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -817,7 +827,7 @@ output "check_source" {
 }
 
 func TestDataSourceKustomizationOverlay_replacements_patch(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -882,6 +892,7 @@ output "check_source" {
 
 // Test replicas attr
 func TestDataSourceKustomizationOverlay_replicas(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -916,7 +927,7 @@ output "check" {
 
 // Test secret_generator attr
 func TestDataSourceKustomizationOverlay_secretGenerator(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -975,6 +986,7 @@ output "check_cm2" {
 
 // Test vars attr
 func TestDataSourceKustomizationOverlay_vars(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -1029,6 +1041,7 @@ output "check" {
 }
 
 func TestDataSourceKustomizationOverlay_conflict(t *testing.T) {
+	t.Parallel()
 	fSys := filesys.MakeFsOnDisk()
 	for _, n := range konfig.RecognizedKustomizationFileNames() {
 		fSys.WriteFile(n, []byte{})
@@ -1048,7 +1061,7 @@ func TestDataSourceKustomizationOverlay_conflict(t *testing.T) {
 
 // Test patch options attr
 func TestDataSourceKustomizationOverlay_patchOptionsNoop(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1093,7 +1106,7 @@ output "check_ns" {
 
 // Test patch options attr(
 func TestDataSourceKustomizationOverlay_patchOptions(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1138,7 +1151,7 @@ output "check_ns" {
 
 // Test helm with common_annotations attr
 func TestDataSourceKustomizationOverlay_commonAnnotations_helm(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1178,7 +1191,7 @@ output "check" {
 
 // Test helm_charts with kustomized namespace inclusion
 func TestDataSourceKustomizationOverlay_helm_charts_attr(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1210,7 +1223,7 @@ data "kustomization_overlay" "test" {
 	helm_charts {
 		name = "test-basic"
 		version = "0.0.1"
-		namespace = "not-used"
+		namespace = "test-basic"
 		skip_tests = true
 		kube_version = "1.29.0"
 		api_versions = ["monitoring.coreos.com/v1"]
@@ -1238,7 +1251,7 @@ output "deployment" {
 // Test helm_charts release_name
 // if release_name were not set, there would be many RELEASE-NAME values in the rendered template
 func TestDataSourceKustomizationOverlay_helm_charts_releasename(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1287,6 +1300,7 @@ output "deployment" {
 // Test helm_charts values_file
 // values_file overrides the default values that accompany the chart
 func TestDataSourceKustomizationOverlay_helm_charts_valuesFile(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -1340,7 +1354,7 @@ output "deployment" {
 // Test helm_charts values_inline
 // values_inline overrides the default values that accompany the chart, directly from HCL
 func TestDataSourceKustomizationOverlay_helm_charts_valuesInline(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1402,6 +1416,7 @@ output "deployment" {
 // values_merge determines how to merge values if both values_files and values_inline are used simultaneously
 func TestDataSourceKustomizationOverlay_helm_charts_valuesMerge(t *testing.T) {
 
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1529,7 +1544,7 @@ output "crd" {
 // this uses the same chart as TestDataSourceKustomizationOverlay_helm_charts_attr
 // only setting the skip_tests attribute to false as well
 func TestDataSourceKustomizationOverlay_helm_charts_skipTestsFalse(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1584,7 +1599,7 @@ output "test_pod" {
 
 // Test helm_charts multiple charts in one kustomization overlay
 func TestDataSourceKustomizationOverlay_helm_charts_multiple_charts(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1651,7 +1666,7 @@ output "deployment_2" {
 
 // Test helm_charts remote repo
 func TestDataSourceKustomizationOverlay_helm_charts_repo(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1696,6 +1711,7 @@ output "rolebinding" {
 // Test the capabilites helm chart without capabilities set
 func TestDataSourceKustomizationOverlay_helm_charts_capabilities_not_set(t *testing.T) {
 
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1738,6 +1754,7 @@ func testDataSourceKustomizationOverlayConfig_helm_charts_capabilities_not_set()
 
 // Test the capabilites helm chart without capabilities set
 func TestDataSourceKustomizationOverlay_helm_charts_capabilities_set(t *testing.T) {
+	t.Parallel()
 
 	foo := os.Environ()
 	_ = foo
