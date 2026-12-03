@@ -14,7 +14,7 @@ import (
 
 // Basic acceptance test
 func TestDataSourceKustomizationOverlay_basic(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -98,7 +98,7 @@ data "kustomization_overlay" "test" {
 
 // Test common_annotations attr
 func TestDataSourceKustomizationOverlay_commonAnnotations(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -139,6 +139,7 @@ func TestDataSourceKustomizationOverlay_commonLabels(t *testing.T) {
 	// provides a well-documented alternative that everybody can switch to.
 	// Then, after some time, we can delete the test for commonLabels.
 
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -173,6 +174,7 @@ output "check" {
 
 // Test labels attr
 func TestDataSourceKustomizationOverlay_labels(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -216,6 +218,7 @@ output "check" {
 
 // Test components attr
 func TestDataSourceKustomizationOverlay_components(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -247,6 +250,7 @@ output "check" {
 
 // Test config_map_generator attr
 func TestDataSourceKustomizationOverlay_configMapGenerator(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -306,6 +310,7 @@ output "check_cm2" {
 
 // Test namespace attr
 func TestDataSourceKustomizationOverlay_namespace(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -340,6 +345,7 @@ output "check" {
 
 // Test name_prefix and name_suffix attr
 func TestDataSourceKustomizationOverlay_name_prefix_suffix(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -375,7 +381,7 @@ output "check" {
 
 // Test resources attr
 func TestDataSourceKustomizationOverlay_resources(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -407,7 +413,7 @@ output "check" {
 
 // Test transformers attr
 func TestDataSourceKustomizationOverlay_transformers(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -440,6 +446,7 @@ output "check" {
 
 // Test crds attr
 func TestDataSourceKustomizationOverlay_crds(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -450,7 +457,7 @@ func TestDataSourceKustomizationOverlay_crds(t *testing.T) {
 				// we only need to validate we pass the value to Kustomize
 				// this test verifies that the path by providing an invalid OpenAPI spec
 				// the Kustomize error proves the path was passed correctly
-				ExpectError: regexp.MustCompile("json: cannot unmarshal string into Go value of type accumulator.OpenAPIDefinition"),
+				ExpectError: regexp.MustCompile("unable to parse open API definition"),
 			},
 		},
 	})
@@ -468,6 +475,7 @@ data "kustomization_overlay" "test" {
 
 // Test generators attr
 func TestDataSourceKustomizationOverlay_generators(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -497,6 +505,7 @@ output "check" {
 
 // Test generator_options attr
 func TestDataSourceKustomizationOverlay_generator_options(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -552,6 +561,7 @@ output "check_secret" {
 // Test images attr
 func TestDataSourceKustomizationOverlay_images(t *testing.T) {
 
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -587,7 +597,7 @@ output "check" {
 
 // Test patches attr
 func TestDataSourceKustomizationOverlay_patches(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -646,7 +656,7 @@ output "check_ingress" {
 
 // Test replacements attr
 func TestDataSourceKustomizationOverlay_replacements(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -710,7 +720,7 @@ output "check_target3" {
 }
 
 func TestDataSourceKustomizationOverlay_replacements_from_file(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -754,7 +764,7 @@ output "check_target3" {
 }
 
 func TestDataSourceKustomizationOverlay_replacements_configmap(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -817,7 +827,7 @@ output "check_source" {
 }
 
 func TestDataSourceKustomizationOverlay_replacements_patch(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -882,6 +892,7 @@ output "check_source" {
 
 // Test replicas attr
 func TestDataSourceKustomizationOverlay_replicas(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -916,7 +927,7 @@ output "check" {
 
 // Test secret_generator attr
 func TestDataSourceKustomizationOverlay_secretGenerator(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -975,6 +986,7 @@ output "check_cm2" {
 
 // Test vars attr
 func TestDataSourceKustomizationOverlay_vars(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -1029,6 +1041,7 @@ output "check" {
 }
 
 func TestDataSourceKustomizationOverlay_conflict(t *testing.T) {
+	t.Parallel()
 	fSys := filesys.MakeFsOnDisk()
 	for _, n := range konfig.RecognizedKustomizationFileNames() {
 		fSys.WriteFile(n, []byte{})
@@ -1048,7 +1061,7 @@ func TestDataSourceKustomizationOverlay_conflict(t *testing.T) {
 
 // Test patch options attr
 func TestDataSourceKustomizationOverlay_patchOptionsNoop(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1093,7 +1106,7 @@ output "check_ns" {
 
 // Test patch options attr(
 func TestDataSourceKustomizationOverlay_patchOptions(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1138,7 +1151,7 @@ output "check_ns" {
 
 // Test helm with common_annotations attr
 func TestDataSourceKustomizationOverlay_commonAnnotations_helm(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1178,7 +1191,7 @@ output "check" {
 
 // Test helm_charts with kustomized namespace inclusion
 func TestDataSourceKustomizationOverlay_helm_charts_attr(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1210,7 +1223,7 @@ data "kustomization_overlay" "test" {
 	helm_charts {
 		name = "test-basic"
 		version = "0.0.1"
-		namespace = "not-used"
+		namespace = "test-basic"
 		skip_tests = true
 		kube_version = "1.29.0"
 		api_versions = ["monitoring.coreos.com/v1"]
@@ -1238,7 +1251,7 @@ output "deployment" {
 // Test helm_charts release_name
 // if release_name were not set, there would be many RELEASE-NAME values in the rendered template
 func TestDataSourceKustomizationOverlay_helm_charts_releasename(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1287,6 +1300,7 @@ output "deployment" {
 // Test helm_charts values_file
 // values_file overrides the default values that accompany the chart
 func TestDataSourceKustomizationOverlay_helm_charts_valuesFile(t *testing.T) {
+	t.Parallel()
 
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
@@ -1299,8 +1313,8 @@ func TestDataSourceKustomizationOverlay_helm_charts_valuesFile(t *testing.T) {
 					//   replicas = 1, port = 80,  image name = nginx
 					// overridden in alt-values.yaml
 					//   replicas = 2, port = 443, image name = my-nginx
-					resource.TestCheckOutput("service", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":443,\"protocol\":\"TCP\",\"targetPort\":443}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
-					resource.TestCheckOutput("deployment", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"my-nginx:6.0.10\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
+					resource.TestCheckOutput("service", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":443,\"protocol\":\"TCP\",\"targetPort\":443}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
+					resource.TestCheckOutput("deployment", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"my-nginx:6.0.10\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
 				),
 			},
 		},
@@ -1317,6 +1331,7 @@ data "kustomization_overlay" "test" {
 	helm_charts {
 		name = "test-basic"
 		version = "0.0.1"
+		namespace = "test-basic"
 		values_file = "./test_kustomizations/helm/initial/alt-values.yaml"
 		skip_tests = true
 	}
@@ -1328,11 +1343,11 @@ data "kustomization_overlay" "test" {
 }
 
 output "service" {
-	value = data.kustomization_overlay.test.manifests["_/Service/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["_/Service/test-basic/nginx"]
 }
 
 output "deployment" {
-	value = data.kustomization_overlay.test.manifests["apps/Deployment/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["apps/Deployment/test-basic/nginx"]
 }
 `
 }
@@ -1340,7 +1355,7 @@ output "deployment" {
 // Test helm_charts values_inline
 // values_inline overrides the default values that accompany the chart, directly from HCL
 func TestDataSourceKustomizationOverlay_helm_charts_valuesInline(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1352,8 +1367,8 @@ func TestDataSourceKustomizationOverlay_helm_charts_valuesInline(t *testing.T) {
 					//   replicas = 1, port = 80,  image name = nginx
 					// overridden to:
 					//   replicas = 2, port = 443, image name = my-nginx
-					resource.TestCheckOutput("service", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":443,\"protocol\":\"TCP\",\"targetPort\":443}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
-					resource.TestCheckOutput("deployment", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"my-nginx:6.0.10\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
+					resource.TestCheckOutput("service", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic-inline\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":443,\"protocol\":\"TCP\",\"targetPort\":443}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
+					resource.TestCheckOutput("deployment", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic-inline\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"my-nginx:6.0.10\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
 				),
 			},
 		},
@@ -1370,6 +1385,7 @@ data "kustomization_overlay" "test" {
 	helm_charts {
 		name = "test-basic"
 		version = "0.0.1"
+		namespace = "test-basic-inline"
 		values_inline = <<VALUES
       replicaCount: 2
 
@@ -1389,11 +1405,11 @@ data "kustomization_overlay" "test" {
 }
 
 output "service" {
-	value = data.kustomization_overlay.test.manifests["_/Service/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["_/Service/test-basic-inline/nginx"]
 }
 
 output "deployment" {
-	value = data.kustomization_overlay.test.manifests["apps/Deployment/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["apps/Deployment/test-basic-inline/nginx"]
 }
 `
 }
@@ -1402,6 +1418,7 @@ output "deployment" {
 // values_merge determines how to merge values if both values_files and values_inline are used simultaneously
 func TestDataSourceKustomizationOverlay_helm_charts_valuesMerge(t *testing.T) {
 
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1421,8 +1438,8 @@ func TestDataSourceKustomizationOverlay_helm_charts_valuesMerge(t *testing.T) {
 					//   port = 443
 					//   image name = my-nginx
 					//   image tag = "7.0.0"
-					resource.TestCheckOutput("service", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":443,\"protocol\":\"TCP\",\"targetPort\":443}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
-					resource.TestCheckOutput("deployment", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"replicas\":3,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"my-nginx:7.0.0\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
+					resource.TestCheckOutput("service", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic-merge\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":443,\"protocol\":\"TCP\",\"targetPort\":443}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
+					resource.TestCheckOutput("deployment", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic-merge\"},\"spec\":{\"replicas\":3,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"my-nginx:7.0.0\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
 				),
 			},
 		},
@@ -1438,7 +1455,9 @@ data "kustomization_overlay" "test" {
 
 	helm_charts {
 		name = "test-basic"
+		namespace = "test-basic-merge"
 		version = "0.0.1"
+
 		values_file = "./test_kustomizations/helm/initial/merge-values.yaml"
 		values_inline = <<VALUES
       replicaCount: 3
@@ -1458,11 +1477,11 @@ data "kustomization_overlay" "test" {
 }
 
 output "service" {
-	value = data.kustomization_overlay.test.manifests["_/Service/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["_/Service/test-basic-merge/nginx"]
 }
 
 output "deployment" {
-	value = data.kustomization_overlay.test.manifests["apps/Deployment/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["apps/Deployment/test-basic-merge/nginx"]
 }
 `
 }
@@ -1479,8 +1498,8 @@ func TestDataSourceKustomizationOverlay_helm_charts_includeCrds(t *testing.T) {
 			{
 				Config: testDataSourceKustomizationOverlayConfig_helm_charts_includeCrds(),
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckOutput("service", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":80,\"protocol\":\"TCP\",\"targetPort\":80}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
-					resource.TestCheckOutput("deployment", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"nginx:6.0.10\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
+					resource.TestCheckOutput("service", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic-crds\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":80,\"protocol\":\"TCP\",\"targetPort\":80}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
+					resource.TestCheckOutput("deployment", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic-crds\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"nginx:6.0.10\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
 					resource.TestCheckOutput("crd", "{\"apiVersion\":\"apiextensions.k8s.io/v1\",\"kind\":\"CustomResourceDefinition\",\"metadata\":{\"name\":\"crontabs.stable.example.com\"},\"spec\":{\"group\":\"stable.example.com\",\"names\":{\"kind\":\"CronTab\",\"plural\":\"crontabs\",\"shortNames\":[\"ct\"],\"singular\":\"crontab\"},\"scope\":\"Namespaced\",\"versions\":[{\"name\":\"v1\",\"schema\":{\"openAPIV3Schema\":{\"properties\":{\"spec\":{\"properties\":{\"cronSpec\":{\"type\":\"string\"},\"image\":{\"type\":\"string\"},\"replicas\":{\"type\":\"integer\"}},\"type\":\"object\"}},\"type\":\"object\"}},\"served\":true,\"storage\":true}]}}"),
 					resource.TestCheckResourceAttr("data.kustomization_overlay.test", "ids.#", "4"),
 					resource.TestCheckResourceAttr("data.kustomization_overlay.test", "ids_prio.#", "3"),
@@ -1500,6 +1519,7 @@ data "kustomization_overlay" "test" {
 
 	helm_charts {
 		name = "test-basic"
+		namespace = "test-basic-crds"
 		version = "0.0.1"
 		include_crds = true
 		skip_tests = true
@@ -1512,11 +1532,11 @@ data "kustomization_overlay" "test" {
 }
 
 output "service" {
-	value = data.kustomization_overlay.test.manifests["_/Service/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["_/Service/test-basic-crds/nginx"]
 }
 
 output "deployment" {
-	value = data.kustomization_overlay.test.manifests["apps/Deployment/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["apps/Deployment/test-basic-crds/nginx"]
 }
 
 output "crd" {
@@ -1529,7 +1549,7 @@ output "crd" {
 // this uses the same chart as TestDataSourceKustomizationOverlay_helm_charts_attr
 // only setting the skip_tests attribute to false as well
 func TestDataSourceKustomizationOverlay_helm_charts_skipTestsFalse(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1537,9 +1557,9 @@ func TestDataSourceKustomizationOverlay_helm_charts_skipTestsFalse(t *testing.T)
 			{
 				Config: testDataSourceKustomizationOverlayConfig_helm_charts_skipTestsFalse(),
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckOutput("service", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":80,\"protocol\":\"TCP\",\"targetPort\":80}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
-					resource.TestCheckOutput("deployment", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"nginx:6.0.10\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
-					resource.TestCheckOutput("test_pod", "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{\"helm.sh/hook\":\"test\"},\"name\":\"nginx-test-connection\"},\"spec\":{\"containers\":[{\"args\":[\"nginx:80/testpath\"],\"command\":[\"wget\"],\"image\":\"busybox\",\"name\":\"wget\"}],\"restartPolicy\":\"Never\"}}"),
+					resource.TestCheckOutput("service", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic-skip-test\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":80,\"protocol\":\"TCP\",\"targetPort\":80}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
+					resource.TestCheckOutput("deployment", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic-skip-test\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"nginx:6.0.10\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
+					resource.TestCheckOutput("test_pod", "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{\"helm.sh/hook\":\"test\"},\"name\":\"nginx-test-connection\",\"namespace\":\"test-basic-skip-test\"},\"spec\":{\"containers\":[{\"args\":[\"nginx:80/testpath\"],\"command\":[\"wget\"],\"image\":\"busybox\",\"name\":\"wget\"}],\"restartPolicy\":\"Never\"}}"),
 					resource.TestCheckResourceAttr("data.kustomization_overlay.test", "ids.#", "4"),
 					resource.TestCheckResourceAttr("data.kustomization_overlay.test", "ids_prio.#", "3"),
 					resource.TestCheckResourceAttr("data.kustomization_overlay.test", "manifests.%", "4"),
@@ -1558,6 +1578,7 @@ data "kustomization_overlay" "test" {
 
 	helm_charts {
 		name = "test-basic"
+		namespace = "test-basic-skip-test"
 		version = "0.0.1"
 		skip_tests = false
 	}
@@ -1569,22 +1590,22 @@ data "kustomization_overlay" "test" {
 }
 
 output "service" {
-	value = data.kustomization_overlay.test.manifests["_/Service/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["_/Service/test-basic-skip-test/nginx"]
 }
 
 output "deployment" {
-	value = data.kustomization_overlay.test.manifests["apps/Deployment/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["apps/Deployment/test-basic-skip-test/nginx"]
 }
 
 output "test_pod" {
-	value = data.kustomization_overlay.test.manifests["_/Pod/_/nginx-test-connection"]
+	value = data.kustomization_overlay.test.manifests["_/Pod/test-basic-skip-test/nginx-test-connection"]
 }
 `
 }
 
 // Test helm_charts multiple charts in one kustomization overlay
 func TestDataSourceKustomizationOverlay_helm_charts_multiple_charts(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1592,10 +1613,10 @@ func TestDataSourceKustomizationOverlay_helm_charts_multiple_charts(t *testing.T
 			{
 				Config: testDataSourceKustomizationOverlayConfig_helm_charts_multiple_charts(),
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckOutput("service_1", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":80,\"protocol\":\"TCP\",\"targetPort\":80}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
-					resource.TestCheckOutput("deployment_1", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"nginx:6.0.10\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
-					resource.TestCheckOutput("service_2", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"my-release\"},\"name\":\"my-release\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":80,\"protocol\":\"TCP\",\"targetPort\":80}],\"selector\":{\"app\":\"my-release\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
-					resource.TestCheckOutput("deployment_2", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"my-release\"},\"name\":\"my-release\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"my-release\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"my-release\"}},\"spec\":{\"containers\":[{\"image\":\"nginx:6.0.10\",\"name\":\"test-releasename\",\"resources\":{}}]}}},\"status\":{}}"),
+					resource.TestCheckOutput("service_1", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic-multiple-ns-b\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":80,\"protocol\":\"TCP\",\"targetPort\":80}],\"selector\":{\"app\":\"nginx\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
+					resource.TestCheckOutput("deployment_1", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"test-basic-multiple-ns-b\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"nginx:6.0.10\",\"name\":\"test-basic\",\"resources\":{}}]}}},\"status\":{}}"),
+					resource.TestCheckOutput("service_2", "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"my-release\"},\"name\":\"my-release\",\"namespace\":\"test-basic-multiple-ns-a\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":80,\"protocol\":\"TCP\",\"targetPort\":80}],\"selector\":{\"app\":\"my-release\"},\"type\":\"ClusterIP\"},\"status\":{\"loadBalancer\":{}}}"),
+					resource.TestCheckOutput("deployment_2", "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"my-release\"},\"name\":\"my-release\",\"namespace\":\"test-basic-multiple-ns-a\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"my-release\"}},\"strategy\":{},\"template\":{\"metadata\":{\"creationTimestamp\":null,\"labels\":{\"app\":\"my-release\"}},\"spec\":{\"containers\":[{\"image\":\"nginx:6.0.10\",\"name\":\"test-releasename\",\"resources\":{}}]}}},\"status\":{}}"),
 					// 3 manifests from first chart, 3 from second chart
 					resource.TestCheckResourceAttr("data.kustomization_overlay.test", "ids.#", "6"),
 					resource.TestCheckResourceAttr("data.kustomization_overlay.test", "manifests.%", "6"),
@@ -1615,12 +1636,14 @@ data "kustomization_overlay" "test" {
 	helm_charts {
 		name = "test-releasename"
 		version = "0.0.1"
+		namespace = "test-basic-multiple-ns-a"
 		release_name = "my-release"
 		skip_tests = true
 	}
 
 	helm_charts {
 		name = "test-basic"
+		namespace = "test-basic-multiple-ns-b"
 		version = "0.0.1"
 		skip_tests = true
 	}
@@ -1632,26 +1655,26 @@ data "kustomization_overlay" "test" {
 }
 
 output "service_1" {
-	value = data.kustomization_overlay.test.manifests["_/Service/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["_/Service/test-basic-multiple-ns-b/nginx"]
 }
 
 output "deployment_1" {
-	value = data.kustomization_overlay.test.manifests["apps/Deployment/_/nginx"]
+	value = data.kustomization_overlay.test.manifests["apps/Deployment/test-basic-multiple-ns-b/nginx"]
 }
 
 output "service_2" {
-	value = data.kustomization_overlay.test.manifests["_/Service/_/my-release"]
+	value = data.kustomization_overlay.test.manifests["_/Service/test-basic-multiple-ns-a/my-release"]
 }
 
 output "deployment_2" {
-	value = data.kustomization_overlay.test.manifests["apps/Deployment/_/my-release"]
+	value = data.kustomization_overlay.test.manifests["apps/Deployment/test-basic-multiple-ns-a/my-release"]
 }
 `
 }
 
 // Test helm_charts remote repo
 func TestDataSourceKustomizationOverlay_helm_charts_repo(t *testing.T) {
-
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1696,6 +1719,7 @@ output "rolebinding" {
 // Test the capabilites helm chart without capabilities set
 func TestDataSourceKustomizationOverlay_helm_charts_capabilities_not_set(t *testing.T) {
 
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		IsUnitTest: true,
 		Providers:  testAccProviders,
@@ -1738,6 +1762,7 @@ func testDataSourceKustomizationOverlayConfig_helm_charts_capabilities_not_set()
 
 // Test the capabilites helm chart without capabilities set
 func TestDataSourceKustomizationOverlay_helm_charts_capabilities_set(t *testing.T) {
+	t.Parallel()
 
 	foo := os.Environ()
 	_ = foo

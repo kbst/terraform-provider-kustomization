@@ -121,11 +121,11 @@ func getReplacementOptionsSchema() *schema.Resource {
 	}
 }
 
-func getPatchOptions(o map[string]interface{}) map[string]bool {
-	po := make(map[string]bool)
-	po["allowKindChange"] = o["allow_kind_change"].(bool)
-	po["allowNameChange"] = o["allow_name_change"].(bool)
-	return po
+func getPatchOptions(o map[string]interface{}) *types.PatchArgs {
+	po := types.PatchArgs{}
+	po.AllowKindChange = o["allow_kind_change"].(bool)
+	po.AllowNameChange = o["allow_name_change"].(bool)
+	return &po
 }
 
 func dataSourceKustomizationOverlay() *schema.Resource {

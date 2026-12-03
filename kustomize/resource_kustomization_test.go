@@ -356,6 +356,35 @@ func TestAccResourceKustomization_updateRecreateStatefulSet(t *testing.T) {
 	})
 }
 
+func TestAccResourceKustomization_updateRecreateStatefulSetWithNewLabels(t *testing.T) {
+
+	resource.Test(t, resource.TestCase{
+		Providers: testAccProviders,
+		Steps: []resource.TestStep{
+			//
+			//
+			// Applying initial statefulset
+			{
+				Config: testAccResourceKustomizationConfig_updateRecreateStatefulSet("test_kustomizations/update_recreate_statefulset_new_labels/initial"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttrSet("kustomization_resource.ns", "id"),
+					resource.TestCheckResourceAttrSet("kustomization_resource.ss", "id"),
+				),
+			},
+			//
+			//
+			// Applying modified statefulset that requires a destroy and recreate
+			{
+				Config: testAccResourceKustomizationConfig_updateRecreateStatefulSet("test_kustomizations/update_recreate_statefulset_new_labels/modified"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttrSet("kustomization_resource.ns", "id"),
+					resource.TestCheckResourceAttrSet("kustomization_resource.ss", "id"),
+				),
+			},
+		},
+	})
+}
+
 func testAccResourceKustomizationConfig_updateRecreateStatefulSet(path string) string {
 	return testAccDataSourceKustomizationConfig_basic(path) + `
 resource "kustomization_resource" "ns" {
@@ -613,7 +642,7 @@ resource "kustomization_resource" "dep" {
 	manifest = data.kustomization_build.test.manifests["apps/%s/test-wait-fail/test"]
 	wait     = true
 	timeouts {
-		create = "1m"
+		create = "20s"
 	}
 }
 `, kind)
