@@ -5,6 +5,7 @@ metadata:
   labels:
     app: {{ include "test-basic.name" . }}
   name: {{ include "test-basic.name" . }}
+  namespace: {{ .Release.Namespace }}
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
